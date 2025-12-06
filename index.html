@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 2: LA BRÚJULA - Documentos que Destacan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px;
+            min-height: 600px;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .error {
+            background: #f8d7da;
+            padding: 20px;
+            border-left: 5px solid #dc3545;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example {
+            background: #e7f3ff;
+            padding: 20px;
+            border-left: 5px solid #007bff;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .navigation {
+            background: #333;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .slide-counter {
+            color: white;
+            font-size: 1.1em;
+        }
+        
+        .portada {
+            text-align: center;
+            padding: 100px 60px;
+        }
+        
+        .portada h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+        
+        .portada .subtitle {
+            font-size: 1.8em;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+        
+        .portada .date {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .portada .author {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .portada .quote {
+            font-size: 1.4em;
+            font-style: italic;
+            color: #667eea;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 2px solid #667eea;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "□ ";
+            color: #667eea;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        strong {
+            color: #764ba2;
+        }
+        
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison > div {
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .portada {
+                padding: 50px 20px;
+            }
+            
+            .portada h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SLIDE 1 -->
+        <div class="slide active portada">
+            <h1>TUS 3 RUTAS BECARIAS</h1>
+            <div class="subtitle">Clase 2: LA BRÚJULA</div>
+            <div class="subtitle">Documentos que Destacan</div>
+            <div class="date">Sábado 6 de Diciembre, 2025</div>
+            <div class="author">Ariana Renatta<br>Mentora de Becas Internacionales</div>
+            <div class="quote">"No necesitas ser perfecto. Necesitas ser ESTRATÉGICO."</div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <h2>BIENVENIDA + RECAPITULACIÓN RÁPIDA</h2>
+            
+            <h3>¡Bienvenidos de vuelta!</h3>
+            
+            <p><strong>Ayer descubriste:</strong></p>
+            <ul>
+                <li>✅ Tu perfil en 6 preguntas</li>
+                <li>✅ Los 5 tipos de "inversionistas" becarios</li>
+                <li>✅ Tu camino (Cerebrito/Profesional/Activista)</li>
+                <li>✅ El calendario crítico</li>
+            </ul>
+            
+            <div class="highlight">
+                <p><strong>Escribe en el chat:</strong></p>
+                <ul>
+                    <li>Tu nombre + país</li>
+                    <li>¿Ya identificaste cuál es tu RUTA principal? (Universitaria/Gubernamental/ONG/Empresa/Internacional)</li>
+                </ul>
+                <p>[Pausa interacción - 2 minutos]</p>
+            </div>
+            
+            <p style="font-size: 1.3em; color: #667eea; font-weight: bold; margin-top: 30px;">HOY vas a aprender: Cómo transformar tu perfil en DOCUMENTOS que GANAN becas.</p>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h2>LA VERDAD BRUTAL SOBRE LOS DOCUMENTOS</h2>
+            
+            <div class="error">
+                <h3>Estadística que nadie te dice:</h3>
+                <p style="font-size: 1.5em; text-align: center;"><span class="emoji">📊</span> El <strong>67% de aplicaciones son rechazadas SIN SER LEÍDAS COMPLETAMENTE</strong></p>
+            </div>
+            
+            <h3>¿Por qué?</h3>
+            <p>Los evaluadores de becas leen promedio <strong>200-500 aplicaciones en 2-3 semanas</strong>.</p>
+            
+            <p><strong>Tiempo que dedican a TU aplicación inicial:</strong></p>
+            <ul>
+                <li><strong>CV:</strong> 45-90 segundos</li>
+                <li><strong>Carta de motivación:</strong> 2-3 minutos</li>
+                <li><strong>Total primera revisión:</strong> menos de 5 minutos</li>
+            </ul>
+            
+            <p><strong>En esos 5 minutos deciden:</strong></p>
+            <ul>
+                <li>❌ "Next" (rechazado)</li>
+                <li>✅ "Interesting" (pasa a segunda ronda)</li>
+                <li>✅✅ "WOW" (candidato top)</li>
+            </ul>
+            
+            <div class="success">
+                <p style="font-size: 1.3em;"><strong>TU OBJETIVO HOY:</strong> Aprender a crear documentos que en 5 minutos hagan que digan: "WOW, necesito saber más de esta persona"</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h2>LOS 3 DOCUMENTOS CORE</h2>
+            
+            <p>Toda aplicación de beca requiere <strong>3 documentos esenciales:</strong></p>
+            
+            <div class="example">
+                <h3>1. CV / RESUME (Curriculum Vitae)</h3>
+                <ul>
+                    <li>Tu vida académica y profesional en 1-2 páginas</li>
+                    <li>Formato varía según región (Europa vs USA vs Asia)</li>
+                    <li>Es tu "tarjeta de presentación"</li>
+                    <li><strong>Objetivo:</strong> Comprobar con acciones el perfil (diferencial según lo que el inversor está buscando). Acentúa el perfil aspiraciones a realista</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>2. CARTA DE MOTIVACIÓN / PERSONAL STATEMENT</h3>
+                <ul>
+                    <li>Por QUÉ quieres esta beca/programa</li>
+                    <li>Por QUÉ eres la inversión correcta</li>
+                    <li>Tu historia + tu propósito</li>
+                    <li>El documento MÁS importante (40% a 50% del peso de decisión)</li>
+                    <li><strong>Objetivo:</strong> Conocerte personalmente: el porqué más allá de los estudios</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>3. CARTAS DE RECOMENDACIÓN</h3>
+                <ul>
+                    <li>2-3 personas que validen tu potencial</li>
+                    <li>Deben ser ESPECÍFICAS, no genéricas</li>
+                    <li>Credibilidad del recomendador = crítica</li>
+                    <li><strong>Objetivo:</strong> Validación del perfil por parte de terceras personas con pruebas específicas</li>
+                </ul>
+            </div>
+            
+            <h3>Documentos adicionales (según beca):</h3>
+            <ul>
+                <li>Research proposal (programas investigación)</li>
+                <li>Portfolio (áreas creativas)</li>
+                <li>Video essay (algunas becas MBA/liderazgo)</li>
+                <li>Writing sample académico</li>
+            </ul>
+            
+            <p style="margin-top: 20px;"><strong>Hoy nos enfocamos en los 3 CORE. Si dominas estos, el resto es más fácil.</strong></p>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h2>DOCUMENTO #1 - TU CV GANADOR</h2>
+            
+            <h3>EL CV: Tu Historia en 1 Página (o máximo 2)</h3>
+            
+            <p style="font-size: 1.2em; color: #764ba2;"><strong>Primero: ¿Qué formato usar?</strong></p>
+            <p>Depende de DÓNDE aplicas:</p>
+            
+            <div class="example">
+                <h3>EUROPA (Alemania, Francia, Suecia, Holanda, etc.):</h3>
+                <ul>
+                    <li>✅ EUROPASS format (template oficial EU)</li>
+                    <li>✅ 2 páginas está OK</li>
+                    <li>✅ Incluye: foto, nacionalidad, fecha nacimiento</li>
+                    <li>✅ Secciones detalladas</li>
+                    <li>✅ Énfasis en educación primero</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>USA / CANADÁ:</h3>
+                <ul>
+                    <li>✅ Resume format (más visual, menos texto)</li>
+                    <li>✅ 1 página MÁXIMO (2 solo si tienes 5+ años experiencia)</li>
+                    <li>✅ SIN foto, SIN fecha nacimiento (illegal discriminar por edad/apariencia)</li>
+                    <li>✅ Bullet points, no párrafos</li>
+                    <li>✅ Énfasis en experiencia/logros primero</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>ASIA (Singapur, Japón, Corea, China):</h3>
+                <ul>
+                    <li>✅ Mix de ambos</li>
+                    <li>✅ Foto profesional requerida</li>
+                    <li>✅ Muy formal y estructurado</li>
+                    <li>✅ Incluir info personal completa</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>UK / AUSTRALIA / NUEVA ZELANDA:</h3>
+                <ul>
+                    <li>✅ Similar a USA pero 2 páginas aceptable</li>
+                    <li>✅ Foto opcional</li>
+                    <li>✅ Balance entre educación y experiencia</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>REGLA DE ORO:</strong> Si aplicas a múltiples regiones, prepara 2 versiones:</p>
+                <ul>
+                    <li>Versión Europass (para Europa)</li>
+                    <li>Versión Resume (para USA/UK/Asia)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h2>ESTRUCTURA CV EUROPASS (Para Europa)</h2>
+            
+            <h3>SECCIONES EN ORDEN:</h3>
+            
+            <div class="example">
+                <h3>1. INFORMACIÓN PERSONAL</h3>
+                <ul>
+                    <li>Nombre completo</li>
+                    <li>Dirección (ciudad, país)</li>
+                    <li>Teléfono (con código país: +51...)</li>
+                    <li>Email profesional (nombre.apellido@gmail.com)</li>
+                    <li>Fecha de nacimiento</li>
+                    <li>Nacionalidad</li>
+                    <li>Foto profesional (camisa/blusa formal, fondo neutro, sonrisa natural)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>2. EDUCACIÓN Y FORMACIÓN [Orden cronológico inverso - más reciente primero]</h3>
+                <p><strong>Para cada grado:</strong></p>
+                <ul>
+                    <li>Fechas: MM/AAAA - MM/AAAA</li>
+                    <li>Título obtenido: Licenciatura en Ingeniería Ambiental</li>
+                    <li>Institución: Universidad Nacional Mayor de San Marcos</li>
+                    <li>Ciudad, País: Lima, Perú</li>
+                    <li>Promedio: 16.8/20 (equivalente 3.4/4.0) - SIEMPRE convierte a escala 4.0</li>
+                    <li>Tesis/proyecto: "Título de tu tesis" - Calificación: Sobresaliente</li>
+                    <li>Reconocimientos: Tercio superior, Beca de excelencia académica 2022</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>3. EXPERIENCIA LABORAL [Si tienes. Si no, esta sección va después de Voluntariado]</h3>
+                <p><strong>Para cada trabajo:</strong></p>
+                <ul>
+                    <li>Fechas: MM/AAAA - MM/AAAA (o "Presente")</li>
+                    <li>Puesto: Analista de Proyectos Ambientales</li>
+                    <li>Empleador: ONG ConservAmazonia</li>
+                    <li>Ciudad, País: Iquitos, Perú</li>
+                    <li>Funciones principales:
+                        <ul>
+                            <li>• Coordiné 5 proyectos de reforestación beneficiando 12 comunidades (450 familias)</li>
+                            <li>• Capacité a 80 líderes comunitarios en prácticas sostenibles</li>
+                            <li>• Reduje en 30% los costos operativos mediante optimización de recursos</li>
+                            <li>• Gestioné presupuesto de US$50,000</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>NOTA:</strong> Usa NÚMEROS siempre que puedas. "Lideré equipo" < "Lideré equipo de 8 personas"</p>
+            </div>
+            
+            <div class="example">
+                <h3>4. EXPERIENCIA VOLUNTARIA / SOCIAL [Formato igual que experiencia laboral]</h3>
+            </div>
+            
+            <div class="example">
+                <h3>5. HABILIDADES</h3>
+                <p><strong>Idiomas:</strong></p>
+                <ul>
+                    <li>Español: Lengua materna</li>
+                    <li>Inglés: C1 (TOEFL iBT 102/120) - certificado diciembre 2024</li>
+                    <li>Francés: B1 (básico conversacional)</li>
+                </ul>
+                <p><strong>Habilidades técnicas:</strong></p>
+                <ul>
+                    <li>Software: ArcGIS, AutoCAD, Microsoft Office Suite avanzado</li>
+                    <li>Programación: Python (intermedio), R (básico) para análisis datos</li>
+                    <li>Certificaciones: Project Management Professional (PMP) - en curso</li>
+                </ul>
+                <p><strong>Habilidades blandas:</strong></p>
+                <ul>
+                    <li>Liderazgo de equipos multiculturales</li>
+                    <li>Negociación con stakeholders comunitarios</li>
+                    <li>Presentación pública (15+ conferencias nacionales)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>6. PUBLICACIONES / CONFERENCIAS [Si aplica - MUY valorado en becas universitarias]</h3>
+            </div>
+            
+            <div class="example">
+                <h3>7. PREMIOS Y RECONOCIMIENTOS</h3>
+            </div>
+            
+            <div class="example">
+                <h3>8. REFERENCIAS</h3>
+                <p>"Disponibles a solicitud" o incluir 2 referencias con contacto</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide">
+            <h2>ESTRUCTURA CV RESUME (Para USA/UK/Asia)</h2>
+            
+            <h3>FORMATO:</h3>
+            
+            <div class="example">
+                <h3>HEADER (Encabezado)</h3>
+                <p style="text-align: center; font-weight: bold;">NOMBRE COMPLETO</p>
+                <p style="text-align: center;">Ciudad, País | +51-XXX-XXX-XXX | email@gmail.com | LinkedIn: linkedin.com/in/tu-perfil</p>
+            </div>
+            
+            <div class="example">
+                <h3>EDUCATION (Educación)</h3>
+                <p><strong>Licenciatura en Ingeniería Ambiental | GPA: 3.4/4.0 | Tercio Superior</strong><br>
+                Universidad Nacional Mayor de San Marcos, Lima, Perú | Graduación: Diciembre 2023</p>
+                <ul>
+                    <li>• Tesis: "Título" - Calificación: Sobresaliente (18/20)</li>
+                    <li>• Beca Académica de Excelencia 2022-2023</li>
+                    <li>• Representante estudiantil Consejo de Facultad</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>EXPERIENCE (Experiencia)</h3>
+                <p><strong>Analista de Proyectos Ambientales | ONG ConservAmazonia | Iquitos, Perú | Ene 2024 - Presente</strong></p>
+                <ul>
+                    <li>• Coordiné 5 proyectos reforestación impactando 450 familias en 12 comunidades amazónicas</li>
+                    <li>• Capacité 80 líderes comunitarios en agricultura sostenible, aumentando productividad 40%</li>
+                    <li>• Reduje costos operativos 30% optimizando logística y recursos, ahorrando US$15,000/año</li>
+                    <li>• Gestioné presupuesto US$50,000 y supervisé equipo de 3 técnicos de campo</li>
+                </ul>
+                
+                <p><strong>Asistente de Investigación | Laboratorio Ecología Aplicada, UNMSM | Lima, Perú | Mar 2022 - Dic 2023</strong></p>
+                <ul>
+                    <li>• Contribuí a proyecto financiado por CONCYTEC sobre restauración ecosistemas degradados</li>
+                    <li>• Procesé y analicé 500+ muestras de suelo usando GIS y modelado estadístico en R</li>
+                    <li>• Co-autoré artículo científico publicado en Revista Peruana de Biología (indexada Scopus)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>VOLUNTEER EXPERIENCE (Voluntariado)</h3>
+                <p><strong>Coordinador de Educación Ambiental | Fundación Manos Verdes | Lima, Perú | 2021-2022</strong></p>
+                <ul>
+                    <li>• Diseñé e implementé programa educativo para 200 estudiantes de secundaria en zonas vulnerables</li>
+                    <li>• Organicé 8 jornadas de limpieza comunitaria movilizando 300+ voluntarios</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>SKILLS (Habilidades)</h3>
+                <p><strong>Technical:</strong> ArcGIS, AutoCAD, Python, R, Microsoft Office Suite</p>
+                <p><strong>Languages:</strong> Spanish (Native), English (C1 - TOEFL 102), French (B1)</p>
+                <p><strong>Certifications:</strong> Project Management (PMP - en curso), First Aid & CPR</p>
+            </div>
+            
+            <div class="example">
+                <h3>PUBLICATIONS & PRESENTATIONS</h3>
+                <ul>
+                    <li>• Silva, J. & Torres, M. (2023). "Título artículo." Revista Peruana de Biología, 30(2), 45-58.</li>
+                    <li>• Presentador, "Tu presentación", Congreso Nacional de Ciencias Ambientales, Lima, 2023</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>AWARDS</h3>
+                <ul>
+                    <li>• Beca de Excelencia Académica, UNMSM (2022-2023)</li>
+                    <li>• Primer Lugar, Concurso de Innovación Ambiental, Universidad Pacífico (2022)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide">
+            <h2>ERRORES FATALES EN CV - EVÍTALOS</h2>
+            
+            <div class="error">
+                <h3>❌ ERROR #1: CV Genérico</h3>
+                <p><strong>MAL:</strong> "Responsable de varios proyectos en la organización."</p>
+                <p><strong>BIEN:</strong> "Coordiné 5 proyectos de reforestación que beneficiaron a 450 familias en 12 comunidades, aumentando cobertura boscosa en 120 hectáreas."</p>
+                <p><strong>REGLA:</strong> SIEMPRE cuantifica. Números = credibilidad.</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #2: Lenguaje Pasivo</h3>
+                <p><strong>MAL:</strong> "Fui parte del equipo que trabajó en..." "Participé en proyecto de..." "Ayudé a organizar..."</p>
+                <p><strong>BIEN:</strong> "Lideré equipo de 5 personas que..." "Diseñé e implementé proyecto de..." "Organicé evento que movilizó..."</p>
+                <p><strong>REGLA:</strong> Usa verbos de ACCIÓN: Lideré, Coordiné, Diseñé, Implementé, Logré, Aumenté, Reduje, Creé, Gestioné</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #3: Información Irrelevante</h3>
+                <p><strong>NO INCLUIR:</strong></p>
+                <ul>
+                    <li>Hobbies genéricos ("me gusta leer, viajar") a menos que sean MUY relevantes</li>
+                    <li>Trabajos de hace 10+ años (si eres joven)</li>
+                    <li>Cursos online de 2 horas sin certificado oficial</li>
+                    <li>Referencias a "Microsoft Word básico" (se asume)</li>
+                </ul>
+                <p><strong>SÍ INCLUIR:</strong></p>
+                <ul>
+                    <li>Solo experiencias relevantes para la beca</li>
+                    <li>Certificaciones oficiales con código verificable</li>
+                    <li>Hobbies únicos ("Campeón nacional de ajedrez", "Expedicionario Himalaya")</li>
+                </ul>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #4: Typos / Errores Ortográficos</h3>
+                <p><strong>CATASTRÓFICO:</strong> Un solo typo puede eliminar tu aplicación.</p>
+                <p><strong>SOLUCIÓN:</strong></p>
+                <ol>
+                    <li>Revisa 3 veces</li>
+                    <li>Pide a 2 personas que revisen</li>
+                    <li>Usa Grammarly (inglés) o LanguageTool (español)</li>
+                    <li>Lee en voz alta</li>
+                    <li>Deja descansar 24 horas y vuelve a revisar</li>
+                </ol>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #5: Formato Desprolijo</h3>
+                <p><strong>MAL:</strong></p>
+                <ul>
+                    <li>3 tipos de fuente diferentes</li>
+                    <li>Colores llamativos</li>
+                    <li>Márgenes inconsistentes</li>
+                    <li>Alineación despareja</li>
+                    <li>Muy recargado visualmente</li>
+                </ul>
+                <p><strong>BIEN:</strong></p>
+                <ul>
+                    <li>1 fuente profesional (Arial, Calibri, Times New Roman)</li>
+                    <li>Negro sobre blanco (máximo 1 color de acento sobrio)</li>
+                    <li>Márgenes uniformes</li>
+                    <li>Espaciado consistente</li>
+                    <li>Limpio y fácil de escanear</li>
+                </ul>
+                <p><strong>REGLA:</strong> Menos es más. El contenido debe brillar, no el diseño.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide">
+            <h2>EJEMPLO CV GANADOR - ANTES vs DESPUÉS</h2>
+            
+            <h3>CASO REAL: María González (Colombia)</h3>
+            
+            <div class="error">
+                <h3>ANTES (Rechazada 5 veces):</h3>
+                <p>CV de 3 páginas, letra 10pt, márgenes pequeños</p>
+                <p><strong>Sección experiencia:</strong></p>
+                <ul>
+                    <li>"- Trabajé en ONG por 2 años"</li>
+                    <li>"- Hice varias cosas relacionadas con educación"</li>
+                    <li>"- Participé en proyectos"</li>
+                </ul>
+                <p><strong>Problema:</strong> Genérico, sin impacto, difícil de leer</p>
+            </div>
+            
+            <div class="success">
+                <h3>DESPUÉS (Ganó 2 becas):</h3>
+                <p>CV de 2 páginas, letra 11pt, formato Europass limpio</p>
+                
+                <h4>EXPERIENCIA LABORAL:</h4>
+                <p><strong>Coordinadora de Programas Educativos | ONG Educación Para Todos | Bogotá, Colombia | 2021-2023</strong></p>
+                
+                <ul>
+                    <li>• Diseñé e implementé programa de alfabetización digital para 350 adultos mayores en 8 comunidades rurales, logrando certificación del 82% de participantes</li>
+                    
+                    <li>• Capacité y supervisé equipo de 8 facilitadores comunitarios, estableciendo sistema de monitoreo que mejoró retención de estudiantes del 60% al 85%</li>
+                    
+                    <li>• Gestioné presupuesto de US$80,000 proveniente de 3 donantes internacionales, cumpliendo 100% de metas programáticas con 15% de ahorro en costos</li>
+                    
+                    <li>• Establecí alianza con gobierno local que institucionalizó el programa, asegurando sostenibilidad post-financiamiento</li>
+                </ul>
+                
+                <p><strong>Resultado:</strong> Evaluadores vieron: Liderazgo + Impacto medible + Gestión + Sostenibilidad = INVERSIÓN SEGURA</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide">
+            <h2>EJERCICIO INTERACTIVO - MEJORA ESTA FRASE</h2>
+            
+            <div class="highlight">
+                <p>Te voy a mostrar 3 frases de CV. Tú me dices cuál es MEJOR y por qué.</p>
+                <p><strong>Escribe en el chat: A, B o C</strong></p>
+                
+                <h3>Frase sobre voluntariado:</h3>
+                
+                <p><strong>A)</strong> "Participé en programa de educación ambiental"</p>
+                
+                <p><strong>B)</strong> "Fui voluntario en programa educativo sobre medio ambiente donde enseñé a niños"</p>
+                
+                <p><strong>C)</strong> "Diseñé e implementé currículo de educación ambiental para 120 estudiantes de primaria, logrando que 90% aprobara evaluación de conocimientos vs. 45% en grupo control"</p>
+                
+                <p>[Pausa para respuestas - 2 minutos]</p>
+            </div>
+            
+            <div class="success">
+                <h3>RESPUESTA CORRECTA: C</h3>
+                
+                <p><strong>¿Por qué?</strong></p>
+                <ul>
+                    <li>✅ Verbo de acción específico (Diseñé, implementé)</li>
+                    <li>✅ Número concreto (120 estudiantes)</li>
+                    <li>✅ Resultado medible (90% aprobó)</li>
+                    <li>✅ Contexto comparativo (vs. grupo control)</li>
+                </ul>
+                
+                <p style="font-size: 1.2em; margin-top: 20px;"><strong>C muestra: Iniciativa + Escala + Impacto = Perfil ganador</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 11 -->
+        <div class="slide">
+            <h2>TU TAREA CV</h2>
+            
+            <div class="highlight">
+                <h3>ACCIÓN INMEDIATA:</h3>
+                
+                <p><strong>PASO 1: Descarga template</strong></p>
+                <ul>
+                    <li>Europass: en WhatsApp</li>
+                    <li>Resume USA: en WhatsApp</li>
+                </ul>
+                
+                <p><strong>PASO 2: Llena la información básica (20 minutos)</strong></p>
+                <ul>
+                    <li>Info personal</li>
+                    <li>Educación</li>
+                    <li>Experiencia</li>
+                </ul>
+                
+                <p><strong>PASO 3: TRANSFORMA cada bullet point</strong></p>
+                <p>Pregúntate: "¿Qué LOGRÉ específicamente? ¿Cuántos? ¿Qué resultado?"</p>
+                
+                <div class="formula">
+                    <p><strong>Fórmula mágica:</strong></p>
+                    <p>[Verbo acción] + [qué hiciste] + [para quién/cuántos] + [resultado medible]</p>
+                </div>
+                
+                <p><strong>Ejemplo:</strong> "Coordiné capacitación de habilidades digitales para 45 mujeres emprendedoras, aumentando sus ventas online promedio en 120% en 6 meses"</p>
+                
+                <p><strong>PASO 4: Revisa con checklist</strong></p>
+                <ul class="checklist">
+                    <li>¿Todo lo cuantifiqué con números?</li>
+                    <li>¿Usé verbos de acción fuertes?</li>
+                    <li>¿Eliminé información irrelevante?</li>
+                    <li>¿Revisé ortografía 3 veces?</li>
+                    <li>¿Cabe en 1-2 páginas?</li>
+                    <li>¿Formato limpio y profesional?</li>
+                </ul>
+                
+                <p style="font-size: 1.2em; margin-top: 20px;"><strong>Tiempo total: 2-3 horas bien invertidas = Base para todas tus aplicaciones</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide">
+            <h2>DOCUMENTO #2 - CARTA DE MOTIVACIÓN</h2>
+            
+            <h3>LA CARTA: El Corazón de Tu Aplicación</h3>
+            
+            <div class="error">
+                <p style="font-size: 1.4em; text-align: center;"><strong>Estadística crítica:</strong></p>
+                <p style="font-size: 1.3em; text-align: center;"><span class="emoji">📊</span> La carta de motivación representa el <strong>40-50% del peso de decisión</strong> en becas competitivas.</p>
+            </div>
+            
+            <div class="highlight">
+                <p>Un CV perfecto + carta mediocre = <strong>Rechazo</strong></p>
+                <p>Un CV OK + carta excepcional = <strong>Posible aceptación</strong></p>
+            </div>
+            
+            <h3>¿Por qué es tan importante?</h3>
+            
+            <p>El CV dice QUÉ hiciste. La carta dice:</p>
+            <ul>
+                <li>POR QUÉ lo hiciste</li>
+                <li>QUÉ aprendiste</li>
+                <li>HACIA DÓNDE vas</li>
+                <li>POR QUÉ eres la inversión correcta</li>
+            </ul>
+            
+            <p><strong>La carta revela:</strong></p>
+            <ul>
+                <li>✅ Tu capacidad de reflexión</li>
+                <li>✅ Tu propósito genuino (vs. oportunista)</li>
+                <li>✅ Tu fit con la institución/beca</li>
+                <li>✅ Tu potencial de impacto futuro</li>
+                <li>✅ Tu madurez y autoconocimiento</li>
+            </ul>
+            
+            <h3>Nombres que recibe:</h3>
+            <ul>
+                <li>Motivation Letter (Europa)</li>
+                <li>Personal Statement (UK/USA)</li>
+                <li>Statement of Purpose (USA programas académicos)</li>
+                <li>Ensayo/Essay (algunas becas)</li>
+            </ul>
+            
+            <h3>Longitud típica:</h3>
+            <ul>
+                <li>Mínimo: 500 palabras</li>
+                <li>Ideal: 700-900 palabras</li>
+                <li>Máximo absoluto: 1,000-1,200 palabras</li>
+                <li><strong>SIEMPRE respeta el límite de palabras indicado</strong></li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 13 -->
+        <div class="slide">
+            <h2>LA ESTRUCTURA DE 7 PÁRRAFOS QUE FUNCIONA</h2>
+            
+            <p>Esta estructura ha ganado 100+ becas con mis estudiantes:</p>
+            
+            <div class="example">
+                <h3>PÁRRAFO 1: EL GANCHO (10%)</h3>
+                <ul>
+                    <li>Abre con momento específico que definió tu camino</li>
+                    <li>No genérico ("Desde niño me interesó...")</li>
+                    <li>Específico, memorable, auténtico</li>
+                    <li>3-4 oraciones máximo</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 2: TU CONTEXTO (15%)</h3>
+                <ul>
+                    <li>Quién eres académica y profesionalmente HOY</li>
+                    <li>Tus logros más relevantes (resumen)</li>
+                    <li>Tu situación actual</li>
+                    <li>Transición natural al párrafo 3</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 3: TU PORQUÉ PROFUNDO (20%)</h3>
+                <ul>
+                    <li>Por QUÉ este campo/área específicamente</li>
+                    <li>Qué experiencias moldearon esta decisión</li>
+                    <li>Cuál es el problema que quieres resolver</li>
+                    <li>Tu propósito con ejemplos concretos</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 4: POR QUÉ ESTA BECA/PROGRAMA (20%)</h3>
+                <ul>
+                    <li>Investigación específica del programa</li>
+                    <li>Menciona profesores, cursos, recursos específicos</li>
+                    <li>Cómo se alinea con tus objetivos</li>
+                    <li>Por qué ESTE y no otro</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 5: QUÉ OFRECES TÚ (20%)</h3>
+                <ul>
+                    <li>Tu valor único (diversidad, perspectiva, experiencia)</li>
+                    <li>Cómo contribuirás a la comunidad académica</li>
+                    <li>Qué hace que seas DIFERENTE</li>
+                    <li>Por qué eres buena inversión</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 6: TU PLAN FUTURO (10%)</h3>
+                <ul>
+                    <li>Qué harás con el grado/beca</li>
+                    <li>Impacto concreto que generarás</li>
+                    <li>Compromiso de retorno (si aplica)</li>
+                    <li>Visión realista, no fantasiosa</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 7: CIERRE CONTUNDENTE (5%)</h3>
+                <ul>
+                    <li>Reafirma tu fit</li>
+                    <li>Agradecimiento genuino</li>
+                    <li>Llamado sutil a la acción</li>
+                    <li>2-3 oraciones, cierre fuerte</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 14 -->
+        <div class="slide">
+            <h2>PÁRRAFO 1 - EL GANCHO</h2>
+            
+            <h3>TU PRIMERA FRASE ES LA MÁS IMPORTANTE</h3>
+            
+            <p>Evaluadores leen 50+ cartas/día. Las primeras 2 líneas deciden si leen con atención o en piloto automático.</p>
+            
+            <div class="error">
+                <h3>❌ GANCHOS GENÉRICOS (que ven 1000 veces):</h3>
+                <ul>
+                    <li>"Desde niño/a siempre me interesó..."</li>
+                    <li>"Mi pasión por [tema] comenzó cuando..."</li>
+                    <li>"Siempre supe que quería estudiar..."</li>
+                    <li>"En un mundo globalizado como el actual..."</li>
+                    <li>"La educación es la llave del futuro..."</li>
+                </ul>
+                <p><strong>Problema:</strong> Aburrido. Predecible. Olvidable.</p>
+            </div>
+            
+            <div class="success">
+                <h3>✅ GANCHOS PODEROSOS (que capturan atención):</h3>
+                
+                <p><strong>Ejemplo 1 - Momento específico transformador:</strong></p>
+                <p>"Cuando vi a mi abuela morir por diagnóstico tardío de cáncer en una clínica rural sin equipos básicos, entendí que la innovación médica no sirve de nada si no llega a quienes más la necesitan. Tenía 16 años y decidí que dedicaría mi vida a cerrar esa brecha."</p>
+                
+                <p><strong>Ejemplo 2 - Contraste dramático:</strong></p>
+                <p>"En mi comunidad amazónica, la deforestación avanza 10 hectáreas por día. En Estocolmo, Suecia, las ciudades plantan 1,000 árboles anuales. Esta paradoja me llevó a buscar soluciones que unan conocimiento ancestral con ciencia moderna para salvar lo que aún queda."</p>
+                
+                <p><strong>Ejemplo 3 - Estadística + conexión personal:</strong></p>
+                <p>"El 73% de mujeres en mi región abandonan la universidad al quedar embarazadas. Mi madre fue parte de esa estadística. Yo no lo seré, y mi misión es que ninguna mujer tenga que elegir entre maternidad y educación."</p>
+                
+                <p><strong>Ejemplo 4 - Pregunta provocativa:</strong></p>
+                <p>"¿Puede una app salvar vidas? En 2023, mi aplicación de alerta temprana de terremotos notificó a 2,000 personas 45 segundos antes del sismo en Arequipa. Cinco familias evacuaron a tiempo. Hoy busco escalar esta tecnología a nivel regional."</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>ELEMENTOS DE UN BUEN GANCHO:</h3>
+                <ul>
+                    <li>✅ Específico (nombres, números, lugares, momentos)</li>
+                    <li>✅ Auténtico (tu historia real, no inventada)</li>
+                    <li>✅ Emotivo pero no melodramático</li>
+                    <li>✅ Conecta con tu propósito</li>
+                    <li>✅ Hace que quieran saber más</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide">
+            <h2>PÁRRAFOS 2-3 - CONSTRUYENDO TU NARRATIVA</h2>
+            
+            <div class="example">
+                <h3>PÁRRAFO 2: TU CONTEXTO (Quién eres HOY)</h3>
+                
+                <p><strong>Qué incluir:</strong></p>
+                <ul>
+                    <li>Tu grado actual y universidad</li>
+                    <li>2-3 logros académicos relevantes (no todos, solo los MEJORES)</li>
+                    <li>Tu experiencia laboral/investigación actual (1-2 líneas)</li>
+                    <li>Tu preparación para el siguiente nivel</li>
+                </ul>
+                
+                <p><strong>Ejemplo:</strong></p>
+                <p style="font-style: italic; background: #f0f0f0; padding: 15px; border-radius: 5px;">
+                "Soy ingeniera ambiental egresada con honores de la Universidad Nacional Mayor de San Marcos (Tercio Superior, GPA 3.6/4.0), donde desarrollé mi tesis sobre restauración de ecosistemas degradados utilizando bioindicadores nativos, trabajo que fue galardonado con el Premio de Investigación Ambiental 2023. Actualmente, como analista de proyectos en la ONG ConservAmazonia, coordino iniciativas de reforestación que han beneficiado a 450 familias en 12 comunidades amazónicas, experiencia que ha fortalecido mi comprensión de la intersección crítica entre conservación y desarrollo comunitario. Esta trayectoria me ha preparado para dar el siguiente paso: especializarme en políticas ambientales a nivel internacional."
+                </p>
+                
+                <p><strong>Longitud:</strong> 4-6 oraciones</p>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 3: TU PORQUÉ PROFUNDO</h3>
+                
+                <p style="font-size: 1.2em; color: #667eea;">Este es el párrafo MÁS IMPORTANTE después del gancho.</p>
+                
+                <p>Aquí respondes: "¿Por qué ESTE campo? ¿Por qué TÚ específicamente?"</p>
+                
+                <p><strong>Qué incluir:</strong></p>
+                <ul>
+                    <li>Experiencias formativas específicas</li>
+                    <li>Problema que te obsesiona resolver</li>
+                    <li>Conexión emocional + intelectual con el tema</li>
+                    <li>Evolución de tu pensamiento</li>
+                </ul>
+                
+                <div class="error">
+                    <p><strong>❌ EVITA:</strong> "Me interesa el desarrollo sostenible porque es importante para el futuro del planeta." [Muy genérico, cualquiera podría decir esto]</p>
+                </div>
+                
+                <div class="success">
+                    <p><strong>✅ MEJOR:</strong></p>
+                    <p style="font-style: italic;">"Durante mis dos años documentando prácticas ancestrales de manejo forestal en comunidades Shipibo-Konibo, presencié cómo el conocimiento transmitido oralmente por siglos está desapareciendo más rápido que los propios bosques. Don Alberto, líder de 78 años, me explicó cómo identificar 47 especies medicinales solo por su olor y textura, un arte que ninguno de sus nietos domina porque 'el dinero está en la ciudad, no en el monte'. Fue entonces que comprendí que la conservación ambiental fracasa cuando ignora la dimensión socioeconómica. Los mejores guardianes forestales necesitan también oportunidades económicas que no destruyan lo que protegen. Esta tensión entre conservación y subsistencia se convirtió en el eje de mi trabajo, y es la razón por la que busco especializarme en economía ecológica: para diseñar modelos que paguen a las comunidades por los servicios ecosistémicos que generan, transformándolos de extractores forzados a protectores empoderados."</p>
+                </div>
+                
+                <p><strong>Longitud:</strong> 6-8 oraciones</p>
+                <p><strong>Tono:</strong> Reflexivo, específico, apasionado pero no emocional excesivo</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 16 -->
+        <div class="slide">
+            <h2>PÁRRAFO 4 - POR QUÉ ESTA BECA/PROGRAMA</h2>
+            
+            <h3 style="color: #dc3545;">ESTO ES DONDE EL 80% FALLA</h3>
+            
+            <div class="error">
+                <h3>❌ LO QUE NO FUNCIONA:</h3>
+                <p>"Deseo estudiar en Universidad de Uppsala porque es una institución prestigiosa con excelentes profesores y recursos académicos de primer nivel que me permitirán crecer profesionalmente."</p>
+                
+                <p><strong>Problema:</strong></p>
+                <ul>
+                    <li>Genérico (podrías decir esto de 100 universidades)</li>
+                    <li>Enfocado en lo que TÚ recibes, no en el fit mutuo</li>
+                    <li>Cero investigación específica</li>
+                </ul>
+            </div>
+            
+            <div class="success">
+                <h3>✅ LO QUE SÍ FUNCIONA:</h3>
+                
+                <p><strong>Ejemplo para Master en Environmental Science - Uppsala University:</strong></p>
+                
+                <p style="font-style: italic; background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                "El programa Master in Environmental Science at Uppsala University representa la oportunidad ideal para mi desarrollo por tres razones específicas. Primero, el enfoque interdisciplinario que combina ciencias naturales con ciencias sociales se alinea perfectamente con mi objetivo de crear puentes entre ecología y economía; los cursos 'Environmental Economics' y 'Ecosystem Services and Human Wellbeing' abordan precisamente la intersección donde deseo especializar mi trabajo. Segundo, la investigación del Dr. Johan Andersson sobre integración de conocimiento tradicional en modelos de conservación moderna resuena profundamente con mi experiencia trabajando con comunidades indígenas; colaborar con su grupo de investigación me permitiría contribuir datos únicos del contexto amazónico peruano a su línea de comparative ecosystem management. Tercero, el énfasis de Uppsala en fieldwork y case studies prácticos, como el módulo en Grimso Wildlife Research Station, complementará perfectamente mi perfil hands-on desarrollado en terreno, agregando rigor metodológico europeo a mi comprensión empírica latinoamericana."
+                </p>
+                
+                <p><strong>POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Menciona cursos/profesores ESPECÍFICOS (investigó el programa)</li>
+                    <li>✅ Conecta su experiencia con recursos del programa</li>
+                    <li>✅ Muestra fit bidireccional (qué ofrece él también)</li>
+                    <li>✅ Demuestra que ELIGIÓ esta universidad por razones concretas</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3>FÓRMULA PARA ESTE PÁRRAFO:</h3>
+                <p><strong>Elemento 1:</strong> "Este programa es ideal porque [currículo específico]"</p>
+                <p><strong>Elemento 2:</strong> "El trabajo del Dr./Dra. [nombre] en [tema] conecta con [tu experiencia]"</p>
+                <p><strong>Elemento 3:</strong> "La oportunidad de [recurso específico: lab, field site, network] me permitirá [objetivo concreto]"</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>TAREA CRÍTICA:</h3>
+                <p>Dedica 2-3 horas investigando:</p>
+                <ul>
+                    <li>Web del programa: cursos, estructura</li>
+                    <li>Perfiles de profesores: publicaciones recientes</li>
+                    <li>Proyectos de investigación activos</li>
+                    <li>Recursos únicos (labs, partnerships, field sites)</li>
+                    <li>Alumni destacados</li>
+                </ul>
+                
+                <p><strong>GOLD TIP:</strong> Si es posible, CONTACTA a un profesor antes de aplicar. Email breve: "Admiro su trabajo en X. Mi experiencia en Y podría aportar a su investigación. Estoy aplicando al programa." Si responde positivo → MENCIÓNALO en la carta: "En conversación con el Dr. X, identificamos potenciales colaboraciones en..."</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 17 -->
+        <div class="slide">
+            <h2>PÁRRAFO 5 - QUÉ OFRECES TÚ</h2>
+            
+            <h3>ESTE PÁRRAFO RESPONDE: ¿Por qué eres UNA BUENA INVERSIÓN?</h3>
+            
+            <p style="font-size: 1.2em; color: #667eea; margin-bottom: 20px;">Recuerda: No estás pidiendo caridad. Estás ofreciendo valor.</p>
+            
+            <div class="example">
+                <h3>Qué incluir:</h3>
+                
+                <p><strong>Tu diferenciador único:</strong></p>
+                <ul>
+                    <li>Perspectiva geográfica/cultural única</li>
+                    <li>Experiencia en contextos que pocos conocen</li>
+                    <li>Combinación inusual de habilidades</li>
+                    <li>Red o comunidad que representas</li>
+                    <li>Datos/conocimiento único que aportas</li>
+                </ul>
+                
+                <p><strong>Tu contribución a la comunidad:</strong></p>
+                <ul>
+                    <li>Cómo enriquecerás discusiones en clase</li>
+                    <li>Qué compartirás con compañeros</li>
+                    <li>Tu rol potencial en grupos/actividades</li>
+                    <li>Cómo ampliarás la diversidad del programa</li>
+                </ul>
+                
+                <p><strong>Tu track record de impacto:</strong></p>
+                <ul>
+                    <li>Evidencia de que generas resultados</li>
+                    <li>Historia de multiplicar conocimiento</li>
+                    <li>Liderazgo demostrado</li>
+                </ul>
+            </div>
+            
+            <div class="success">
+                <h3>EJEMPLO:</h3>
+                <p style="font-style: italic; background: #d4edda; padding: 15px; border-radius: 5px;">
+                "Mi contribución a la Universidad de Melbourne será triple. Primero, aportaré una perspectiva latinoamericana crítica en los debates sobre biodiversidad: mientras Europa habla teóricamente de conservación, yo he vivido la realidad de comunidades que protegen el 80% de los bosques globales pero viven en pobreza extrema. Traigo datos únicos de 5 meses de trabajo de campo en territorios indígenas raramente accesibles a investigadores. Segundo, mi compromiso con el knowledge sharing se evidencia en los talleres de capacitación que he facilitado para 80+ miembros comunitarios; replicaré esto en el campus organizando sessions sobre realidades ambientales del Sur Global para sensibilizar a estudiantes del Norte. Tercero, mi experiencia liderando proyectos con presupuestos limitados (US$50,000 para impactar 450 familias) aporta una perspectiva de 'innovación por necesidad' valiosa en un mundo académico a veces desconectado de restricciones de recursos reales. Además, como hablante nativo de español y quechua, puedo servir de puente para estudiantes latinoamericanos y contribuir al ambiente multicultural que Melbourne busca fortalecer."
+                </p>
+                
+                <p><strong>POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Específico en qué aporta</li>
+                    <li>✅ Conecta su background único con valor para el programa</li>
+                    <li>✅ Muestra mentalidad de contribución, no solo recepción</li>
+                    <li>✅ Da ejemplos concretos de cómo multiplicará el impacto</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 18 -->
+        <div class="slide">
+            <h2>PÁRRAFOS 6-7 - FUTURO Y CIERRE</h2>
+            
+            <div class="example">
+                <h3>PÁRRAFO 6: TU PLAN FUTURO</h3>
+                
+                <p><strong>QUÉ BUSCAN LOS EVALUADORES:</strong></p>
+                <ul>
+                    <li>✅ Plan realista y específico (no fantasía)</li>
+                    <li>✅ Alineación con misión de la beca</li>
+                    <li>✅ Impacto multiplicador</li>
+                    <li>✅ Sostenibilidad a largo plazo</li>
+                </ul>
+                
+                <p><strong>Para becas GUBERNAMENTALES:</strong> Énfasis en retorno y contribución nacional</p>
+                <p><strong>Para becas UNIVERSITARIAS:</strong> Énfasis en contribución académica/investigación</p>
+                <p><strong>Para becas ONGs:</strong> Énfasis en impacto social específico</p>
+                <p><strong>Para becas EMPRESARIALES:</strong> Énfasis en innovación/liderazgo</p>
+                
+                <p><strong>EJEMPLO para beca gubernamental (DAAD):</strong></p>
+                <p style="font-style: italic; background: #f0f0f0; padding: 15px; border-radius: 5px;">
+                "Mi plan post-maestría está estructurado en tres fases. A corto plazo (1-2 años), me reintegraré al Ministerio del Ambiente de Perú, donde he establecido contactos clave y existe apertura para pilotar modelos de pago por servicios ecosistémicos que desarrollaré durante mi maestría en Alemania. A mediano plazo (3-5 años), lideraré la implementación de estos modelos en 20 comunidades amazónicas, documentando lecciones aprendidas para escalar. A largo plazo (5-10 años), mi visión es institucionalizar estos mecanismos como política pública nacional, replicando el éxito de programas similares en Costa Rica y México, con la meta de proteger 50,000 hectáreas adicionales mientras mejoramos ingresos de 5,000 familias. Este plan está validado por mi asesor en el Ministerio y alineado con los Objetivos de Desarrollo Sostenible que Alemania prioriza en su cooperación con Perú."
+                </p>
+                
+                <p><strong>Longitud:</strong> 5-7 oraciones</p>
+            </div>
+            
+            <div class="example">
+                <h3>PÁRRAFO 7: CIERRE CONTUNDENTE</h3>
+                
+                <p><strong>Qué incluir:</strong></p>
+                <ul>
+                    <li>Reafirmación breve del fit</li>
+                    <li>Agradecimiento genuino (no exagerado)</li>
+                    <li>Nota de confianza (sin arrogancia)</li>
+                    <li>Cierre memorable</li>
+                </ul>
+                
+                <div class="error">
+                    <h4>❌ CIERRES DÉBILES:</h4>
+                    <p>"Espero que consideren mi aplicación favorablemente."</p>
+                    <p>"Agradezco de antemano por su tiempo y consideración."</p>
+                    <p>"Quedo a la espera de su respuesta."</p>
+                    <p>[Pasivos, inseguros, olvidables]</p>
+                </div>
+                
+                <div class="success">
+                    <h4>✅ CIERRES FUERTES:</h4>
+                    
+                    <p><strong>Ejemplo 1:</strong></p>
+                    <p style="font-style: italic;">"La combinación de mi experiencia práctica en terreno, mi compromiso demostrado con comunidades vulnerables, y mi visión de largo plazo me posiciona de manera única para maximizar el impacto de esta beca. Estoy lista para contribuir activamente a la comunidad de Uppsala y, subsequently, transformar la conservación ambiental en mi región. Agradezco la consideración de mi aplicación y espero la oportunidad de discutir cómo mi perfil puede enriquecer su programa."</p>
+                    
+                    <p><strong>Ejemplo 2:</strong></p>
+                    <p style="font-style: italic;">"Esta beca representa más que educación: es la inversión en un modelo de conservación que puede replicarse en toda la Amazonía. Con su apoyo, no solo completaré un master degree — crearé un blueprint para que 1,000 comunidades protejan sus bosques sin sacrificar su bienestar. Esta es la inversión que propongo, y estoy comprometida a entregar resultados medibles."</p>
+                </div>
+                
+                <p><strong>Longitud:</strong> 2-4 oraciones máximo</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 19 -->
+        <div class="slide">
+            <h2>CARTA GANADORA REAL - ANÁLISIS COMPLETO</h2>
+            
+            <h3>CASO REAL: Pedro Castillo (Bolivia) - Ganó Master of Global Affairs, Notre Dame (Beca completa)</h3>
+            
+            <p>Voy a mostrarte su carta (resumida) con ANOTACIONES de por qué funcionó:</p>
+            
+            <div class="example">
+                <h4>[PÁRRAFO 1 - GANCHO]</h4>
+                <p style="font-style: italic; background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                "A las 4 AM del 12 de agosto de 2019, mientras mediaba un conflicto sobre derechos de agua entre dos comunidades quechuas en el altiplano boliviano, comprendí que los conflictos ambientales no son realmente sobre recursos—son sobre poder, justicia y memoria histórica. Don Marcelino, líder de 65 años, gritaba sobre promesas gubernamentales rotas desde 1952; al otro lado, jóvenes ingenieros con drones argumentaban con eficiencia hídrica y datos. Ambos tenían razón. Y ambos estaban perdiendo porque hablaban idiomas mutuamente ininteligibles."
+                </p>
+                
+                <p><strong>→ POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Momento específico, visual, memorable</li>
+                    <li>✅ Establece la tensión que motiva su propósito</li>
+                    <li>✅ Muestra experiencia práctica desde la primera línea</li>
+                    <li>✅ Introduce su tema: gobernanza de recursos + interculturalidad</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h4>[PÁRRAFO 2 - CONTEXTO]</h4>
+                <p style="font-style: italic; background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                "Soy ingeniero ambiental boliviano con cinco años de experiencia gestionando proyectos de agua y saneamiento en zonas rurales para la ONG Water For Altiplano. Mi trabajo ha llevado agua potable a 15 comunidades (aprox. 1,000 personas) en regiones donde el estado tiene presencia mínima. He aprendido que la ingeniería hidráulica es lo simple; la ingeniería social es lo complejo. Esta realidad me motivó a complementar mi expertise técnico con capacidades en gobernanza, policy-making y conflict resolution — herramientas que no enseñan en ingeniería pero que determinan si los proyectos sobreviven o fracasan."
+                </p>
+                
+                <p><strong>→ POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Cuantifica impacto</li>
+                    <li>✅ Muestra evolución intelectual (de tech a policy)</li>
+                    <li>✅ Establece credibilidad práctica</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h4>[PÁRRAFO 3 - PORQUÉ PROFUNDO]</h4>
+                <p>[Aquí Pedro cuenta cómo vivió personalmente escasez de agua de niño, cómo su familia migró forzada por sequía, y cómo eso lo llevó a estudiar ingeniería. Luego describe cómo descubrió que los problemas son políticos, no técnicos. Detalla experiencias específicas donde soluciones perfectas fracasaban por falta de gobernanza participativa.]</p>
+                
+                <p><strong>→ ELEMENTOS CLAVE:</strong></p>
+                <ul>
+                    <li>✅ Historia personal auténtica (no inventada)</li>
+                    <li>✅ Conexión emocional + análisis intelectual</li>
+                    <li>✅ Evolución de pensamiento demostrada</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h4>[PÁRRAFO 4 - POR QUÉ NOTRE DAME]</h4>
+                <p style="font-style: italic; background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                "El Master of Global Affairs de Notre Dame es el único programa que une exactamente las tres dimensiones que necesito desarrollar. Primero, el track en Sustainable Development ofrece el curso 'Environmental Governance in the Global South' taught by Professor Maria Rodriguez, cuyo libro sobre water conflicts en Andes fue fundamental en mi tesis de grado; estudiar directamente con ella me permitirá profundizar en marcos teóricos aplicables a mi contexto. Segundo, el Kroc Institute for Peace Studies y su metodología de conflict transformation abordan precisamente el gap que identifico en mi trabajo: cómo construir consensos entre actores con diferentes epistemologías y relaciones históricas de poder. Tercero, la Philosophy Track option es única — ningún otro MGA ofrece integrar ética aplicada en programas de desarrollo, lo cual es crítico para mi proyecto de crear frameworks de gobernanza de agua culturalmente situados que respeten cosmovisiones indígenas andinas sin caer en romanticismos extractivistas o tecnocracias coloniales."
+                </p>
+                
+                <p><strong>→ POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Menciona profesora + su trabajo específico</li>
+                    <li>✅ Conecta cada elemento del programa con sus needs</li>
+                    <li>✅ Muestra pensamiento sofisticado (epistemology, frameworks)</li>
+                    <li>✅ Investigó profundamente (Philosophy Track option = detalle que pocos conocen)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h4>[PÁRRAFO 5 - QUÉ OFRECE]</h4>
+                <p style="font-style: italic; background: #e7f3ff; padding: 15px; border-radius: 5px;">
+                "Mi contribución a Notre Dame será doble. Académicamente, aportaré case studies vividos de gobernanza de recursos en contextos de pluralismo legal (donde coexisten derecho estatal y sistemas normativos indígenas), perspectiva subrepresentada en literatura dominante del Norte Global. Práctico, facilitaré diálogos interculturales usando metodologías que desarrollo (como 'mapeos colectivos bilingües' en quechua-español), contribuyendo a la misión de Kroc de formar peacebuilders con herramientas concretas, no solo teoría. Además, mi dominio de tres idiomas (español, quechua, inglés) me posiciona para conectar estudiantes latinoamericanos con indigenous studies programs y viceversa."
+                </p>
+                
+                <p><strong>→ POR QUÉ FUNCIONA:</strong></p>
+                <ul>
+                    <li>✅ Específico en su valor único</li>
+                    <li>✅ No solo "aportaré diversidad" sino CÓMO concretamente</li>
+                    <li>✅ Conecta su expertise con misión del programa</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h4>[PÁRRAFOS 6-7 - FUTURO Y CIERRE]</h4>
+                <p>[Pedro detalla plan de retornar a Bolivia, trabajar con gobierno en nueva Ley de Aguas, aplicar lo aprendido en policy piloto en 3 regiones, y eventualmente institucionalizar modelo nacionalmente. Cierra reafirmando que su experiencia + formación Notre Dame = perfect match para impacto escalable.]</p>
+            </div>
+            
+            <div class="success">
+                <h3>RESULTADO:</h3>
+                <ul>
+                    <li>✅ Admitido con beca completa US$90,000 (2 años)</li>
+                    <li>✅ Evaluadores comentaron: "Claridad excepcional de propósito + fit perfecto con programa"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 20 -->
+        <div class="slide">
+            <h2>ERRORES FATALES EN CARTAS</h2>
+            
+            <div class="error">
+                <h3>❌ ERROR #1: La Carta Genérica</h3>
+                <p>"I am writing to express my strong interest in pursuing a Master's degree at your esteemed institution..."</p>
+                <p><strong>Problema:</strong> Podrías enviar esta carta a 50 universidades. Zero personalización.</p>
+                <p><strong>Solución:</strong> Cada carta debe ser 70% única para esa beca/programa específica.</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #2: Lista de Logros Sin Narrativa</h3>
+                <p>"Tengo GPA 3.8. Gané 3 premios. Hablo 2 idiomas. Participé en 5 conferencias. Hice investigación. Por esto califico para su beca."</p>
+                <p><strong>Problema:</strong> Es un CV con párrafos. No cuenta historia. Aburre.</p>
+                <p><strong>Solución:</strong> CADA logro debe estar integrado en una NARRATIVA de desarrollo.</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #3: Exceso de Humildad (o Arrogancia)</h3>
+                <p><strong>Muy humilde:</strong> "Sé que hay candidatos más calificados, pero espero que consideren mi aplicación..."</p>
+                <p><strong>Muy arrogante:</strong> "Mi expediente impecable y logros excepcionales me hacen el candidato ideal indiscutible..."</p>
+                <p><strong>Problema:</strong> Buscas balance — confianza sin arrogancia.</p>
+                <p><strong>Solución:</strong> "Mi experiencia en X, combinada con mi compromiso demostrado en Y, me posiciona estratégicamente para maximizar el impacto de esta beca."</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #4: Enfoque en Lo Que Recibirás (No en Lo Que Darás)</h3>
+                <p>"Esta beca me permitirá cumplir mi sueño, desarrollar mis habilidades, mejorar mi futuro profesional..."</p>
+                <p><strong>Problema:</strong> Todo sobre ti. Nada sobre ellos.</p>
+                <p><strong>Solución:</strong> Balance 40% lo que ofreces / 40% fit mutuo / 20% tus objetivos</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ ERROR #5: Propósito Vago</h3>
+                <p>"Quiero contribuir al desarrollo sostenible de mi país."</p>
+                <p>"Mi meta es generar impacto positivo en mi comunidad."</p>
+                <p><strong>Problema:</strong> Bonito pero vacío. ¿Cómo específicamente?</p>
+                <p><strong>Solución:</strong> "Mi objetivo es institucionalizar modelos de pago por servicios ecosistémicos en 20 municipios andinos, protegiendo 10,000 hectáreas mientras aumentamos ingresos de 500 familias en 30% mediante X metodología."</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 21 -->
+        <div class="slide">
+            <h2>EJERCICIO - MEJORA ESTA INTRODUCCIÓN</h2>
+            
+            <div class="highlight">
+                <p>Te muestro 2 versiones de primer párrafo. ¿Cuál es mejor?</p>
+                
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <h3>VERSIÓN A:</h3>
+                        <p>"Desde pequeña me apasionó la educación. Siempre supe que quería ser maestra para cambiar vidas. La educación transforma sociedades y crea oportunidades. Por eso deseo estudiar una maestría en Educación en su prestigiosa universidad."</p>
+                    </div>
+                    
+                    <div style="background: #d4edda;">
+                        <h3>VERSIÓN B:</h3>
+                        <p>"Cuando Sofía, mi alumna de 8 años en zona rural guatemalteca, leyó su primer párrafo completo después de 6 meses de frustración con dislexia no diagnosticada, lloró. Su mamá, analfabeta, también lloró. Yo entendí que la diferencia entre un niño que abandona la escuela y uno que florece no es talento — es detección temprana y estrategias adaptadas. Esa revelación me llevó a especializarme en necesidades educativas especiales, área donde Guatemala tiene un profesor capacitado por cada 5,000 estudiantes que lo necesitan."</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; margin: 20px 0; font-size: 1.2em;"><strong>Escribe en el chat: A o B</strong></p>
+                <p>[Pausa - 1 minuto]</p>
+            </div>
+            
+            <div class="success">
+                <h3>RESPUESTA: B</h3>
+                
+                <p><strong>¿Por qué?</strong></p>
+                <ul>
+                    <li>✅ Momento específico, visual</li>
+                    <li>✅ Personaje real (Sofía)</li>
+                    <li>✅ Problema cuantificado (1 profesor/5,000 estudiantes)</li>
+                    <li>✅ Conecta emoción con análisis</li>
+                    <li>✅ Establece propósito claro</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 22 -->
+        <div class="slide">
+            <h2>DOCUMENTO #3 - CARTAS DE RECOMENDACIÓN</h2>
+            
+            <h3>LAS CARTAS DE RECOMENDACIÓN: Tu Validación Externa</h3>
+            
+            <p><strong>Peso típico:</strong> 20-30% de la decisión</p>
+            
+            <div class="example">
+                <h3>¿Por qué son importantes?</h3>
+                <ul>
+                    <li>Validan lo que TÚ dices sobre ti</li>
+                    <li>Aportan perspectiva externa creíble</li>
+                    <li>Revelan cómo te perciben figuras de autoridad</li>
+                    <li>Muestran tu potencial desde otro ángulo</li>
+                </ul>
+            </div>
+            
+            <p><strong>Típicamente necesitas:</strong></p>
+            <ul>
+                <li>2 cartas (mínimo)</li>
+                <li>3 cartas (común)</li>
+                <li>Rara vez más de 3</li>
+            </ul>
+            
+            <div class="example">
+                <h3>Tipos según beca:</h3>
+                <ul>
+                    <li><strong>Académicas:</strong> Programas universitarios/investigación</li>
+                    <li><strong>Profesionales:</strong> Becas gubernamentales, MBA, empresariales</li>
+                    <li><strong>Mix:</strong> 1 académica + 1 profesional = ideal para mayoría</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 23 -->
+        <div class="slide">
+            <h2>ELIGIENDO A TUS RECOMENDADORES</h2>
+            
+            <h3>PREGUNTA CRÍTICA: ¿A QUIÉN pedirle carta?</h3>
+            
+            <div class="error">
+                <h3>❌ ERROR COMÚN: Pedir a la persona con el título más impresionante</h3>
+                <p>"Voy a pedirle al rector de mi universidad" [te conoce de lejos]</p>
+                <p>"Le pediré al CEO donde trabajé 3 meses" [apenas te supervisó]</p>
+            </div>
+            
+            <div class="success">
+                <h3>✅ REGLA DE ORO:</h3>
+                <p style="font-size: 1.3em; text-align: center; padding: 20px; background: #d4edda; border-radius: 5px;">Profundidad de conocimiento > Prestigio de título</p>
+                <p>Una carta específica y detallada de tu jefe directo > Carta genérica del CEO</p>
+            </div>
+            
+            <div class="example">
+                <h3>CRITERIOS PARA ELEGIR:</h3>
+                
+                <p><strong>1. TE CONOCE PROFUNDAMENTE</strong></p>
+                <ul>
+                    <li>Mínimo 6 meses de interacción regular</li>
+                    <li>Ha supervisado tu trabajo directamente</li>
+                    <li>Conoce tus logros específicos</li>
+                </ul>
+                
+                <p><strong>2. PUEDE HABLAR DE TUS FORTALEZAS RELEVANTES</strong></p>
+                <ul>
+                    <li>Para beca académica → profesor de tu área que conoce tu investigación</li>
+                    <li>Para beca profesional → jefe que vio tu liderazgo en proyectos</li>
+                    <li>Para beca ONG → coordinador que vio tu compromiso social</li>
+                </ul>
+                
+                <p><strong>3. ESCRIBE BIEN EN EL IDIOMA REQUERIDO</strong></p>
+                <ul>
+                    <li>Si la carta es en inglés y tu profesor no lo domina → busca otra opción</li>
+                    <li>Carta mal escrita daña más que ayuda</li>
+                </ul>
+                
+                <p><strong>4. ES PUNTUAL Y CONFIABLE</strong></p>
+                <ul>
+                    <li>Respetará deadline (crítico)</li>
+                    <li>Responderá emails</li>
+                    <li>No te dejará colgado 1 día antes del vencimiento</li>
+                </ul>
+                
+                <p><strong>5. TE PUEDE HABLAR POSITIVAMENTE (obviamente)</strong></p>
+                <ul>
+                    <li>Tuviste buen desempeño con esta persona</li>
+                    <li>Relationship cordial</li>
+                    <li>Te conoce lo suficiente como para exagerar tus virtudes éticamente 😊</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>RECOMENDADORES IDEALES SEGÚN PERFIL:</h3>
+                
+                <p><strong>Para estudiante/recién egresado:</strong></p>
+                <ul>
+                    <li>✅ Profesor de tesis/proyecto grado</li>
+                    <li>✅ Director de carrera/programa</li>
+                    <li>✅ Profesor de curso donde destacaste</li>
+                    <li>✅ Coordinador de investigación donde trabajaste</li>
+                </ul>
+                
+                <p><strong>Para profesional con experiencia:</strong></p>
+                <ul>
+                    <li>✅ Supervisor directo actual/anterior</li>
+                    <li>✅ Director de proyecto donde lideraste</li>
+                    <li>✅ Profesor de postgrado (si hiciste diplomado/especialización)</li>
+                    <li>✅ Coordinador de voluntariado donde colaboraste 2+ años</li>
+                </ul>
+                
+                <p><strong>Para activista/perfil social:</strong></p>
+                <ul>
+                    <li>✅ Director de ONG donde trabajas/trabajaste</li>
+                    <li>✅ Líder comunitario que conoce tu trabajo</li>
+                    <li>✅ Profesor de área social</li>
+                    <li>✅ Coordinador de programa gubernamental</li>
+                </ul>
+            </div>
+            
+            <div class="error">
+                <h3>❌ EVITA:</h3>
+                <ul>
+                    <li>Familiares (never, aunque sean académicos)</li>
+                    <li>Personas que no te han visto trabajar directamente</li>
+                    <li>Recomendadores que escribirán a último minuto (riesgo alto)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 24 -->
+        <div class="slide">
+            <h2>CÓMO PEDIR UNA CARTA DE RECOMENDACIÓN</h2>
+            
+            <h3>EL APPROACH CORRECTO:</h3>
+            
+            <div class="example">
+                <h3>PASO 1: Pregunta con tiempo (4-6 semanas antes del deadline)</h3>
+                
+                <p><strong>Email ejemplo:</strong></p>
+                
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 5px; font-family: 'Courier New', monospace;">
+                    <p><strong>Asunto:</strong> Solicitud de carta de recomendación - Maestría Uppsala University</p>
+                    
+                    <p>Estimado/a Dr./Dra. [Apellido],</p>
+                    
+                    <p>Espero se encuentre bien. Le escribo para consultarle si tendría la disponibilidad y disposición de escribir una carta de recomendación para mi aplicación a la Maestría en Ciencias Ambientales de Uppsala University, Suecia (deadline: 15 de enero 2026).</p>
+                    
+                    <p>Durante los dos años que trabajé en su proyecto de investigación sobre restauración de ecosistemas, usted supervisó directamente mi trabajo de campo y análisis de datos. Considero que su perspectiva sobre mis capacidades investigativas y compromiso con la conservación sería invaluable para mi aplicación.</p>
+                    
+                    <p>El programa requiere que la carta destaque:</p>
+                    <ul>
+                        <li>Habilidades investigativas y pensamiento crítico</li>
+                        <li>Capacidad de trabajo independiente</li>
+                        <li>Potencial para estudios de postgrado</li>
+                        <li>Compromiso con causas ambientales</li>
+                    </ul>
+                    
+                    <p>Si acepta, le haré llegar:</p>
+                    <ul>
+                        <li>Mi CV actualizado</li>
+                        <li>Draft de mi carta de motivación</li>
+                        <li>Información del programa</li>
+                        <li>Formulario/link de envío</li>
+                        <li>Recordatorios corteses de deadlines</li>
+                    </ul>
+                    
+                    <p>Entiendo completamente si sus compromisos no le permiten aceptar. Agradezco de antemano su consideración.</p>
+                    
+                    <p>Cordialmente,<br>[Tu nombre]</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>SI DICE QUE SÍ:</h3>
+                <h3>PASO 2: Facilítale el trabajo (crucial)</h3>
+                
+                <p>Envíale un paquete con:</p>
+                <ol>
+                    <li><strong>CV actualizado</strong></li>
+                    <li><strong>Tu carta de motivación (draft)</strong> → Así conoce tu narrativa y puede complementarla</li>
+                    <li><strong>Bullet points de logros específicos que esa persona vio:</strong>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                            "Logros que usted supervisó:<br>
+                            * Procesé y analicé 500+ muestras de suelo en 6 meses<br>
+                            * Identifiqué 3 especies bioindicadoras no reportadas previamente<br>
+                            * Presenté resultados en Congreso Nacional (Mejor Poster Award)<br>
+                            * Co-autoría en artículo publicado Revista Peruana Biología"
+                        </div>
+                    </li>
+                    <li><strong>Información del programa:</strong>
+                        <ul>
+                            <li>Por qué elegiste ese programa</li>
+                            <li>Qué aspectos enfatizar</li>
+                        </ul>
+                    </li>
+                    <li><strong>Instrucciones técnicas:</strong>
+                        <ul>
+                            <li>Link/formulario donde debe subir la carta</li>
+                            <li>Formato requerido (PDF, membrete, firma)</li>
+                            <li>Deadline absoluto (da fecha 1 semana antes del real para buffer)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Puntos específicos que te gustaría que mencione (sugerido, no obligatorio):</strong>
+                        <div style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                            "Si es posible, sería valioso mencionar:<br>
+                            * Mi capacidad para trabajar con comunidades locales (proyecto X)<br>
+                            * Mi iniciativa en proponer metodología innovadora (técnica Y)<br>
+                            * Mi resiliencia trabajando en condiciones de campo desafiantes"
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="example">
+                <h3>PASO 3: Seguimiento cortés</h3>
+                <ul>
+                    <li>2 semanas antes del deadline: Email recordatorio amable</li>
+                    <li>1 semana antes: Recordatorio + ofrécete a ayudar en cualquier cosa</li>
+                    <li>3 días antes: Recordatorio final</li>
+                </ul>
+                
+                <p><strong>Template recordatorio:</strong></p>
+                <div style="background: #f0f0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace;">
+                    "Estimado/a Dr./Dra. [Apellido],<br><br>
+                    
+                    Espero se encuentre bien. Le escribo como recordatorio cortés de que el deadline para la carta de recomendación para Uppsala es el 15 de enero (quedan 7 días).<br><br>
+                    
+                    ¿Hay algo adicional que pueda proveerle para facilitar la redacción?<br><br>
+                    
+                    Agradezco nuevamente su apoyo.<br><br>
+                    
+                    Cordialmente,<br>[Nombre]"
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>PASO 4: Agradecimiento post-envío</h3>
+                <p>Cuando la carta esté enviada:</p>
+                <div style="background: #f0f0f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace;">
+                    "Estimado/a Dr./Dra. [Apellido],<br><br>
+                    
+                    Confirmo haber recibido notificación de que su carta de recomendación fue enviada exitosamente. Le agradezco profundamente su tiempo y apoyo en este proceso.<br><br>
+                    
+                    Si resulto admitido/a, sin duda se deberá en parte a su generosa recomendación. Le mantendré informado/a de los resultados.<br><br>
+                    
+                    Con gratitud,<br>[Nombre]"
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>PASO 5: Update de resultados</h3>
+                <p>Cuando sepas resultados (ganes o no):</p>
+                
+                <p><strong>Si GANASTE:</strong> "¡Tengo excelentes noticias! Fui aceptado/a en Uppsala con beca completa. Su carta de recomendación fue instrumental. ¡Muchas gracias!"</p>
+                
+                <p><strong>Si NO ganaste:</strong> "Lamentablemente no fui seleccionado/a para Uppsala, pero el proceso me sirvió para aprender y mejorar. Agradezco inmensamente su apoyo. Seguiré intentando."</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 25 -->
+        <div class="slide">
+            <h2>QUÉ HACE UNA CARTA DE RECOMENDACIÓN FUERTE</h2>
+            
+            <h3>ELEMENTOS DE CARTA GANADORA:</h3>
+            
+            <div class="example">
+                <h3>1. CONTEXTO ESPECÍFICO</h3>
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <p><strong>❌</strong> "María fue mi estudiante en 2022"</p>
+                    </div>
+                    <div style="background: #d4edda;">
+                        <p><strong>✅</strong> "Supervised María durante 18 meses en mi proyecto sobre microplásticos en ecosistemas marinos, donde lideró el componente de muestreo en 12 beaches del litoral peruano"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>2. EJEMPLOS CONCRETOS</h3>
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <p><strong>❌</strong> "Es muy dedicada y responsable"</p>
+                    </div>
+                    <div style="background: #d4edda;">
+                        <p><strong>✅</strong> "Cuando equipos de laboratorio fallaron a media noche antes de procesar 200 muestras críticas, María identificó el problema técnico, contactó al proveedor en USA (9 PM su hora), coordinó envío express, y procesó todas las muestras con 48 horas de retraso en lugar de perder mes de trabajo. Este incidente reveló su resourcefulness y commitment excepcionales."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>3. COMPARACIÓN CONTEXTUAL</h3>
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <p><strong>❌</strong> "Es una excelente estudiante"</p>
+                    </div>
+                    <div style="background: #d4edda;">
+                        <p><strong>✅</strong> "En mis 15 años enseñando Ecología Avanzada, María está entre el top 5% de estudiantes en capacidad analítica y top 10% en habilidades de campo. De los 200+ estudiantes que he supervisado, solo 3 han mostrado su nivel de independent critical thinking."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>4. EVIDENCIA DE POTENCIAL</h3>
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <p><strong>❌</strong> "Estoy seguro de que tendrá éxito"</p>
+                    </div>
+                    <div style="background: #d4edda;">
+                        <p><strong>✅</strong> "Su artículo co-authored fue accepted in Revista indexada Scopus sin revisiones mayores — logro raro para estudiante undergrad. Editores comentaron sobre 'quality of analysis typically seen in graduate level research.' Esta publicación sugiere María ya opera a nivel de early-career researcher, no estudiante."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>5. CIERRE CONTUNDENTE</h3>
+                <div class="comparison">
+                    <div style="background: #f8d7da;">
+                        <p><strong>❌</strong> "Recomiendo a María para su programa"</p>
+                    </div>
+                    <div style="background: #d4edda;">
+                        <p><strong>✅</strong> "Recomiendo a María con mi máximo entusiasmo y sin reservas. Si fuera admitida, predigo que no solo completará el programa con distinción sino que contribuirá significativamente a la comunidad investigativa de Uppsala. Si tuviera funding, la reclutaría para mi propio equipo de investigación inmediatamente."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h3>FORMATO TÍPICO CARTA:</h3>
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 5px;">
+                    <p>Membrete de la institución (universidad/empresa)</p>
+                    <p>[Fecha]</p>
+                    <p>Admissions Committee<br>Master in Environmental Science<br>Uppsala University<br>Sweden</p>
+                    <p>Dear Selection Committee,</p>
+                    
+                    <p><strong>[PÁRRAFO 1: INTRODUCCIÓN]</strong></p>
+                    <ul>
+                        <li>Quién es el recomendador</li>
+                        <li>En qué capacidad conoce al candidato</li>
+                        <li>Cuánto tiempo de interacción</li>
+                        <li>Statement de recomendación</li>
+                    </ul>
+                    
+                    <p><strong>[PÁRRAFO 2-3: FORTALEZAS ESPECÍFICAS]</strong></p>
+                    <ul>
+                        <li>2-3 cualidades principales</li>
+                        <li>CADA una con ejemplo concreto</li>
+                        <li>Evidencia cuantificable cuando sea posible</li>
+                    </ul>
+                    
+                    <p><strong>[PÁRRAFO 4: CONTEXTO COMPARATIVO]</strong></p>
+                    <ul>
+                        <li>Cómo se compara con otros</li>
+                        <li>Percentil, ranking relativo</li>
+                        <li>Logros destacados</li>
+                    </ul>
+                    
+                    <p><strong>[PÁRRAFO 5: POTENCIAL FUTURO]</strong></p>
+                    <ul>
+                        <li>Por qué encaja con el programa</li>
+                        <li>Qué se espera que logre</li>
+                        <li>Impacto proyectado</li>
+                    </ul>
+                    
+                    <p><strong>[PÁRRAFO 6: CIERRE]</strong></p>
+                    <ul>
+                        <li>Reafirmación entusiasta</li>
+                        <li>Disponibilidad para más información</li>
+                        <li>Contacto</li>
+                    </ul>
+                    
+                    <p>Sincerely,</p>
+                    <p>[Firma]<br>Dr./Dra. [Nombre]<br>[Título]<br>[Institución]<br>[Email]<br>[Teléfono]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 26 -->
+        <div class="slide">
+            <h2>CARTA REAL ANALIZADA (Fragmento)</h2>
+            
+            <h3>EJEMPLO DE CARTA FUERTE:</h3>
+            
+            <div class="success" style="font-style: italic; padding: 25px;">
+                <p>[...Párrafos introductorios...]</p>
+                
+                <p>"I am particularly impressed by Diana's ability to bridge the gap between academic theory and practical implementation — a rare quality in early-career professionals. During her internship at our NGO, she independently designed a monitoring system for our reforestation projects that not only tracked survival rates but also engaged local communities as citizen scientists. This initiative increased community participation from 40% to 85% and generated data that helped us secure an additional $50,000 in funding from an international donor who specifically praised the 'innovative community engagement model.'</p>
+                
+                <p>What distinguishes Diana from other capable young professionals I have mentored is her cultural intelligence and adaptability. Working in indigenous Shipibo communities in the Amazon, she not only learned conversational Shipibo in six months but, more importantly, understood when to lead and when to listen. In one particularly delicate situation, a community was resisting our project due to past broken promises by other organizations. Diana suggested we pause our timeline and spend two months building trust through participating in community work without agenda. This patience — unusual in someone her age — ultimately led to the community becoming our strongest partner.</p>
+                
+                <p>In my 20 years leading development projects across Latin America, I have supervised approximately 80 young professionals. Diana ranks in the top 5 in terms of cultural sensitivity, top 3 in terms of technical capacity, and is unparalleled in her ability to synthesize both. If I had to predict her trajectory, I envision her in 10 years leading environmental policy initiatives at national or international level, bridging the gap between scientific evidence and culturally-appropriate implementation."</p>
+                
+                <p>[...Cierre...]</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>POR QUÉ FUNCIONA:</h3>
+                <ul>
+                    <li>✅ Ejemplo específico con resultados medibles (40% → 85%, $50K funding)</li>
+                    <li>✅ Anécdota que revela carácter (patience, trust-building)</li>
+                    <li>✅ Comparación contextual (top 5, top 3 de 80 profesionales)</li>
+                    <li>✅ Predicción concreta de futuro</li>
+                    <li>✅ Equilibrio entre soft skills y hard skills</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 27 -->
+        <div class="slide">
+            <h2>RED FLAGS EN CARTAS DE RECOMENDACIÓN</h2>
+            
+            <div class="error">
+                <h3>❌ CARTA GENÉRICA</h3>
+                <p>"Es mi placer recomendar a Juan para su programa de maestría. Juan es un estudiante dedicado, responsable y con buenas notas. Estoy seguro de que tendrá éxito. Lo recomiendo sin reservas."</p>
+                <p><strong>Problema:</strong> Podría ser de cualquier estudiante. Zero detalles.</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ CARTA TIBIA</h3>
+                <p>"María fue mi estudiante en el curso de Estadística en 2023. Asistió a clases regularmente y completó las tareas a tiempo. Es una persona agradable. Recomiendo su admisión."</p>
+                <p><strong>Problema:</strong> Falta entusiasmo. Suena como obligación. Evaluadores notan: "Si esto es lo mejor que puede decir, ¿qué no está diciendo?"</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ CARTA CON RESERVAS</h3>
+                <p>"Pedro es excelente en aspectos técnicos, aunque a veces tiene dificultades con trabajo en equipo. Sin embargo, lo recomiendo para su programa."</p>
+                <p><strong>Problema:</strong> Mencionar debilidades (incluso con "aunque", "sin embargo") genera dudas innecesarias.</p>
+                <p><strong>REGLA:</strong> Si tu recomendador no puede escribir carta 100% positiva, busca otro.</p>
+            </div>
+            
+            <div class="error">
+                <h3>❌ CARTA EXAGERADA NO CREÍBLE</h3>
+                <p>"Julia es la mejor estudiante que he tenido en mis 30 años de carrera. Es perfecta en todo. Nunca he visto a alguien tan brillante, dedicada, carismática, y talentosa. Es el futuro Nobel Prize."</p>
+                <p><strong>Problema:</strong> Suena falso. Evaluadores experimentados detectan exageración no fundamentada.</p>
+            </div>
+            
+            <div class="success">
+                <h3>✅ CARTA BALANCEADA CREÍBLE:</h3>
+                <p>"Lucia está entre el top 10% de estudiantes que he supervisado en habilidades analíticas. Mientras su experiencia en gestión de proyectos es aún incipiente, su capacidad de aprender rápidamente y solicitar feedback proactivamente compensa esta área de desarrollo."</p>
+                <p>[Honesta, positiva, creíble]</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 28 -->
+        <div class="slide">
+            <h2>TU CHECKLIST DE DOCUMENTOS</h2>
+            
+            <h3>ANTES DE ENVIAR CUALQUIER APLICACIÓN, VERIFICA:</h3>
+            
+            <div class="example">
+                <h3>CV:</h3>
+                <ul class="checklist">
+                    <li>Formato correcto para la región (Europass/Resume)</li>
+                    <li>1-2 páginas máximo</li>
+                    <li>Todos los logros cuantificados con números</li>
+                    <li>Verbos de acción en todos los bullet points</li>
+                    <li>Cero typos (revisado 3+ veces)</li>
+                    <li>Email profesional (no direcciones tipo amorcit023@hotmail.com)</li>
+                    <li>Información de contacto completa y actualizada</li>
+                    <li>Referencias disponibles</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>CARTA DE MOTIVACIÓN:</h3>
+                <ul class="checklist">
+                    <li>Dirigida específicamente a esa beca/programa (no genérica)</li>
+                    <li>Menciona cursos/profesores/recursos específicos del programa</li>
+                    <li>Tiene gancho fuerte en primer párrafo</li>
+                    <li>Cuenta historia coherente (no lista de logros)</li>
+                    <li>Balance: 40% qué ofreces / 40% fit / 20% objetivos</li>
+                    <li>Propósito específico y concreto (no vago)</li>
+                    <li>Dentro del límite de palabras</li>
+                    <li>Cero typos (revisado 3+ veces por diferentes personas)</li>
+                    <li>Tono apropiado (profesional pero auténtico)</li>
+                    <li>Cierre contundente</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>CARTAS DE RECOMENDACIÓN:</h3>
+                <ul class="checklist">
+                    <li>2-3 cartas de personas que te conocen profundamente</li>
+                    <li>Mix adecuado (académica + profesional según beca)</li>
+                    <li>Recomendadores confirmados con 4+ semanas de anticipación</li>
+                    <li>Paquete de información enviado a cada recomendador</li>
+                    <li>Sistema de recordatorios establecido</li>
+                    <li>Backup plan si alguien falla</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>DOCUMENTOS ADICIONALES (si aplica):</h3>
+                <ul class="checklist">
+                    <li>Research proposal (innovador y viable)</li>
+                    <li>Transcripts oficiales apostillados</li>
+                    <li>Certificados de idioma</li>
+                    <li>Portfolio (áreas creativas)</li>
+                    <li>Certificados laborales</li>
+                    <li>Carta de admission (si requerida antes de beca)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 29 -->
+        <div class="slide">
+            <h2>CRONOGRAMA REALISTA - PREPARACIÓN DOCUMENTOS</h2>
+            
+            <h3>¿CUÁNTO TIEMPO TOMA PREPARAR UNA APLICACIÓN DE CALIDAD?</h3>
+            
+            <div class="example">
+                <h3>SEMANA 1-2: Investigación y Estructura</h3>
+                <ul>
+                    <li>Investigación profunda del programa (3-5 horas)</li>
+                    <li>Identificación de recomendadores (1 hora)</li>
+                    <li>Estructura de carta + primer draft (4-6 horas)</li>
+                    <li>Actualización CV (2-3 horas)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>SEMANA 3: Refinamiento</h3>
+                <ul>
+                    <li>Draft 2 de carta incorporando feedback (3-4 horas)</li>
+                    <li>Personalización específica al programa (2-3 horas)</li>
+                    <li>Contacto con recomendadores + envío de paquetes (2 horas)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>SEMANA 4: Finalización</h3>
+                <ul>
+                    <li>Draft final carta (2 horas)</li>
+                    <li>Revisión cruzada con amigo/mentor (1 hora)</li>
+                    <li>Ajustes finales (1-2 horas)</li>
+                    <li>Compilación de todos los documentos (1 hora)</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>SEMANA 5-6: Buffer y Follow-up</h3>
+                <ul>
+                    <li>Seguimiento recomendadores</li>
+                    <li>Últimas revisiones</li>
+                    <li>Envío con tiempo suficiente</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <p style="font-size: 1.3em;"><strong>TOTAL: 25-35 horas de trabajo para una aplicación de alta calidad</strong></p>
+                
+                <h3>ESTRATEGIA:</h3>
+                <ul>
+                    <li><strong>Primera aplicación</strong> (la más importante): 35 horas</li>
+                    <li><strong>Aplicaciones 2-3:</strong> 15-20 horas cada una (reusar 70% contenido adaptado)</li>
+                    <li><strong>Aplicaciones 4-5:</strong> 10-15 horas (templates establecidos)</li>
+                </ul>
+                
+                <p style="font-size: 1.2em; margin-top: 20px;"><strong>5 aplicaciones = 90-120 horas de trabajo = 3-4 semanas full time o 2-3 meses part time</strong></p>
+                
+                <p style="font-size: 1.3em; color: #667eea; margin-top: 20px;"><strong>POR ESO el sistema ABC (3 aplicaciones bien hechas) > 20 aplicaciones mediocres</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 30 -->
+        <div class="slide">
+            <h2>RECURSOS Y HERRAMIENTAS</h2>
+            
+            <div class="example">
+                <h3>PARA CV:</h3>
+                <ul>
+                    <li><strong>Europass Editor:</strong> europa.eu/europass (template oficial Europa)</li>
+                    <li><strong>Canva:</strong> templates Resume para USA</li>
+                    <li><strong>Overleaf:</strong> templates LaTeX para CVs académicos profesionales</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PARA CARTA:</h3>
+                <ul>
+                    <li><strong>Grammarly:</strong> revisión gramática inglés</li>
+                    <li><strong>Hemingway App:</strong> claridad y concisión</li>
+                    <li><strong>LanguageTool:</strong> revisión español</li>
+                </ul>
+            </div>
+            
+            <div class="example">
+                <h3>PARA INVESTIGACIÓN PROGRAMAS:</h3>
+                <ul>
+                    <li><strong>FindAMasters.com:</strong> database programas maestría Europa</li>
+                    <li><strong>MastersPortal.com:</strong> comparar programas</li>
+                    <li><strong>PhDPortal.com:</strong> programas doctorado</li>
+                    <li><strong>Sitios oficiales:</strong> SIEMPRE primera fuente</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 31 -->
+        <div class="slide">
+            <h2>ERRORES QUE ELIMINAN EL 80% - RESUMEN</h2>
+            
+            <h3>Los 10 Errores Fatales (Evítalos a TODA COSTA):</h3>
+            
+            <div class="error">
+                <ol>
+                    <li><strong>CV genérico</strong> sin números ni logros específicos</li>
+                    <li><strong>Carta no personalizada</strong> (copy-paste con solo cambio de nombre universidad)</li>
+                    <li><strong>Typos</strong> (aunque sea uno, te descalifica)</li>
+                    <li><strong>Ignorar límite de palabras</strong> (si pide 500, no envíes 800)</li>
+                    <li><strong>No investigar el programa</strong> (se nota inmediatamente)</li>
+                    <li><strong>Propósito vago</strong> ("quiero ayudar al mundo")</li>
+                    <li><strong>Enfoque solo en lo que recibirás</strong> (no en lo que ofreces)</li>
+                    <li><strong>Cartas de recomendación genéricas o tibias</strong></li>
+                    <li><strong>Enviar último día</strong> (riesgo técnico + estrés)</li>
+                    <li><strong>No seguir instrucciones</strong> (enviar PDF cuando piden Word, o viceversa)</li>
+                </ol>
+            </div>
+            
+            <div class="success">
+                <p style="font-size: 1.4em; text-align: center; padding: 30px;"><strong>EVITA ESTOS 10 Y YA ESTÁS EN EL TOP 20% DE APLICANTES.</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 32 -->
+        <div class="slide">
+            <h2>HISTORIAS REALES - TRANSFORMACIÓN DE DOCUMENTOS</h2>
+            
+            <h3>CASO: Andrea - De 0 Becas a 3 Becas en 4 Meses</h3>
+            
+            <div class="error">
+                <h3>ANTES:</h3>
+                <ul>
+                    <li>Aplicó a 8 becas con documentos mediocres</li>
+                    <li>Resultado: 8 rechazos</li>
+                    <li>Se sentía derrotada</li>
+                </ul>
+                
+                <p><strong>Problema identificado:</strong> Su CV tenía frases como "Participé en proyecto de investigación" sin detalles. Su carta era genérica: usaba mismo texto para 8 universidades diferentes.</p>
+            </div>
+            
+            <div class="highlight">
+                <h3>INTERVENCIÓN:</h3>
+                <ol>
+                    <li>Reescribimos CV transformando cada línea en logro cuantificado</li>
+                    <li>Investigó profundamente 3 programas que realmente le interesaban</li>
+                    <li>Escribió 3 cartas 80% únicas</li>
+                    <li>Pidió nuevas recomendaciones a profesores que la conocían mejor</li>
+                </ol>
+            </div>
+            
+            <div class="success">
+                <h3>DESPUÉS:</h3>
+                <p>Aplicó solo a 3 becas (Uppsala, Lund, Universidad de Gotemburgo - todas Suecia)</p>
+                <p style="font-size: 1.3em;"><strong>Resultado: Ganó las 3</strong></p>
+                <p>Eligió Uppsala con beca completa.</p>
+                
+                <p style="font-size: 1.2em; margin-top: 30px; color: #667eea;"><strong>Lección: Calidad > Cantidad. Siempre.</strong></p>
+            </div>
+        </div>
+
+        <!-- SLIDE 33 -->
+        <div class="slide">
+            <h2>MAÑANA - CLASE 3: EL TESORO</h2>
+            
+            <div class="highlight">
+                <p style="font-size: 1.5em; text-align: center; margin-bottom: 30px;"><strong>Nos vemos mañana domingo 3:00 PM</strong></p>
+                <p style="font-size: 1.8em; text-align: center; color: #667eea; margin-bottom: 30px;"><strong>"EL TESORO: Tu Plan de Acción"</strong></p>
+            </div>
+            
+            <h3>Lo que aprenderás:</h3>
+            <ul>
+                <li>✅ Tu calendario personalizado 90 días</li>
+                <li>✅ Sistema anti-errores (checklist definitivo)</li>
+                <li>✅ Preparación para entrevistas (las hacen el 70% de becas top)</li>
+                <li>✅ Cómo trackear múltiples aplicaciones sin volverse loco</li>
+                <li>✅ Qué hacer si te RECHAZAN (spoiler: no es el fin)</li>
+                <li>✅ Qué hacer si te ACEPTAN en varias (buen problema)</li>
+            </ul>
+        </div>
+
+        <!-- SLIDE 34 -->
+        <div class="slide">
+            <h2>TU TAREA PARA MAÑANA</h2>
+            
+            <div class="error">
+                <h3 style="text-align: center;">NO ES OPCIONAL (si quieres maximizar valor de Clase 3):</h3>
+            </div>
+            
+            <div class="highlight">
+                <h3>TAREA 1: Haz el esquema de trabajo en tiempos que usarás para tu CV, Carta motivación y recomendación.</h3>
+                
+                <p style="font-size: 1.2em; margin-top: 30px;"><strong>Tiempo total: 4-5 horas</strong></p>
+                
+                <p style="font-size: 1.3em; color: #667eea; margin-top: 30px;">Si lo haces HOY, mañana tendrás preguntas específicas para la sesión final.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 35 -->
+        <div class="slide">
+            <h2>PREGUNTA ABIERTA - COMPARTE EN CHAT</h2>
+            
+            <div class="highlight">
+                <p style="font-size: 1.3em; margin-bottom: 30px;">Antes de irnos:</p>
+                
+                <p style="font-size: 1.4em; color: #667eea;"><strong>¿Cuál de estos 3 documentos te da MÁS miedo o inseguridad?</strong></p>
+                
+                <div style="margin: 30px 0;">
+                    <p style="font-size: 1.2em;"><strong>A)</strong> CV - No sé cómo hacer que suene impressive</p>
+                    <p style="font-size: 1.2em;"><strong>B)</strong> Carta - No sé cómo contar mi historia</p>
+                    <p style="font-size: 1.2em;"><strong>C)</strong> Recomendaciones - No sé a quién pedir</p>
+                </div>
+                
+                <p style="font-size: 1.3em; text-align: center;"><strong>Escribe en el chat: A, B o C</strong></p>
+                
+                <p style="text-align: center; margin-top: 20px;">[Pausa - respondo las más comunes]</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 36 -->
+        <div class="slide">
+            <h2>MENSAJE FINAL</h2>
+            
+            <div class="highlight">
+                <p style="font-size: 1.3em; margin-bottom: 20px;"><strong>Recuerda:</strong></p>
+                
+                <p style="font-size: 1.2em;">Los documentos perfectos <strong>NO EXISTEN</strong>.</p>
+                
+                <p style="font-size: 1.2em;">Los documentos suficientemente buenos + auténticos + estratégicos <strong>SÍ GANAN becas</strong>.</p>
+                
+                <p style="font-size: 1.3em; margin-top: 30px; color: #667eea;"><strong>Diferencia entre RECHAZO y ACEPTACIÓN a veces es:</strong></p>
+                <ul>
+                    <li>Un número concreto en tu CV</li>
+                    <li>Un ejemplo específico en tu carta</li>
+                    <li>Una frase personalizada que muestra que investigaste</li>
+                </ul>
+                
+                <p style="font-size: 1.4em; margin-top: 30px;"><strong>Son los DETALLES.</strong></p>
+                
+                <p style="font-size: 1.2em; margin-top: 30px;">Y hoy aprendiste exactamente CUÁLES detalles importan.</p>
+            </div>
+            
+            <div class="success">
+                <p style="font-size: 1.3em;"><strong>Ahora:</strong></p>
+                <ul>
+                    <li>✅ Tienes las estructuras</li>
+                    <li>✅ Tienes los ejemplos</li>
+                    <li>✅ Tienes las fórmulas</li>
+                </ul>
+                
+                <p style="font-size: 1.4em; margin-top: 30px; color: #667eea;"><strong>Solo falta: EJECUTAR.</strong></p>
+                
+                <p style="font-size: 1.2em; margin-top: 20px;">Dedica 4-5 horas hoy/mañana. En la Clase 3 tendrás tu plan completo.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 37 -->
+        <div class="slide portada">
+            <h1>NOS VEMOS MAÑANA</h1>
+            
+            <div class="subtitle" style="margin-top: 40px;">Domingo 7 de Diciembre, 3:00 PM</div>
+            <div class="subtitle">Clase 3: EL TESORO - Tu Plan de Acción</div>
+            
+            <div style="margin: 50px 0;">
+                <p style="font-size: 1.3em; margin: 20px 0;"><strong>Trae:</strong></p>
+                <p style="font-size: 1.2em;">✅ Tus dudas específicas</p>
+                
+                <p style="font-size: 1.3em; margin: 40px 0 20px 0;"><strong>Saldrás con:</strong></p>
+                <ul style="font-size: 1.2em; list-style: none;">
+                    <li>✅ Calendario semana a semana</li>
+                    <li>✅ Checklist anti-errores</li>
+                    <li>✅ Plan de contingencia</li>
+                    <li>✅ Confianza de que SÍ puedes lograrlo</li>
+                </ul>
+            </div>
+            
+            <div class="author" style="margin-top: 60px;">Ariana Renatta<br>Mentora de Becas Internacionales</div>
+            <div class="quote">"Los documentos no tienen que ser perfectos. Tienen que ser ESTRATÉGICOS."</div>
+            
+            <div style="margin-top: 60px; font-size: 1.1em; color: #666;">
+                <p><strong>FIN CLASE 2</strong></p>
+                <p>Duración: 2 horas</p>
+                <p style="margin-top: 20px;"><strong>Valor entregado:</strong></p>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>✅ Estructura completa CV Europass y Resume</li>
+                    <li>✅ Fórmula de 7 párrafos para carta ganadora</li>
+                    <li>✅ Análisis de cartas reales ganadoras</li>
+                    <li>✅ Estrategia completa cartas de recomendación</li>
+                    <li>✅ Checklist anti-errores</li>
+                    <li>✅ Timeline realista de preparación</li>
+                    <li>✅ Ejemplos antes/después</li>
+                    <li>✅ Templates descargables</li>
+                </ul>
+                
+                <p style="margin-top: 30px;"><strong>Próxima sesión:</strong> Plan de acción completo + preparación entrevistas + programa mentoría</p>
+                
+                <p style="margin-top: 30px; font-style: italic;">P.D. Si sientes que es mucho, respira. No tienes que dominar todo HOY. Con seguir paso a paso el sistema, en 3 semanas tendrás aplicaciones SÓLIDAS. Miles lo han logrado antes que tú. Tú también puedes. Nos vemos mañana. 🚀</p>
+                
+                <p style="margin-top: 20px;"><strong>Ariana Renatta</strong></p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <span class="slide-counter">
+                Diapositiva <span id="currentSlide">1</span> de <span id="totalSlides">37</span>
+            </span>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 37;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            // Disable/enable buttons
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
